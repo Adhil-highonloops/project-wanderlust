@@ -20,6 +20,7 @@ const User = require("./models/user");
 const listingRouter = require("./routes/listing");
 const reviewRouter = require("./routes/review");
 const userRouter = require("./routes/user");
+const chatRouter = require("./routes/chat");
 
 const dbUrl = process.env.ATLASDB_URL;
 
@@ -39,6 +40,7 @@ app.use(express.urlencoded({extended: true}));
 app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
+app.use(express.json());
 
 const store = MongoStore.create({
     mongoUrl: dbUrl,
@@ -99,6 +101,7 @@ app.use((req, res, next) => {
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
+app.use("/api/chat", chatRouter);
 
 
 app.all("{*splat}", (req, res, next) => {

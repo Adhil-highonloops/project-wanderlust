@@ -1,0 +1,23 @@
+<!-- Floating Chat Button -->
+<button id="chat-toggle" aria-label="Open WanderBot chat">💬</button>
+
+<!-- Chat Window -->
+<div id="chat-box" class="chat-hidden">
+  <div id="chat-header">
+    <span>WanderBot</span>
+    <button id="chat-close" aria-label="Close chat">✕</button>
+  </div>
+  <div id="chat-messages">
+    <div class="msg bot">Hi! Ask me for stay recommendations by location, price, or category.</div>
+  </div>
+  <form id="chat-form">
+    <input
+      type="text"
+      id="chat-input"
+      placeholder="e.g. Beach stays under ₹3000"
+      autocomplete="off"
+      required
+    />
+    <button type="submit">Send</button>
+  </form>
+</div>
